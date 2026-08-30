@@ -1,6 +1,9 @@
 name: 中文版 DMG 打包
 
 on:
+  push:
+    branches:
+      - chinese-localization
   workflow_dispatch:
 
 jobs:
