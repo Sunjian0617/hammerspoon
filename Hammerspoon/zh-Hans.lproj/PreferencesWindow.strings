@@ -1,0 +1,22 @@
+/* PreferencesWindow.xib 简体中文本地化 */
+
+"1ae-mv-r5b.title" = "Hammerspoon 偏好设置";
+
+"dha-iU-GWx.title" = "行为：";
+"WYx-7x-qXj.title" = "登录时启动 Hammerspoon";
+"eue-1N-zi1.title" = "自动检查更新";
+"1Ay-Q1-93j.title" = "显示 Dock 图标";
+"uNE-4I-dRd.title" = "显示菜单栏图标";
+"OSm-zw-Lk8.title" = "控制台窗口置顶";
+"YwH-Pc-MwX.title" = "发送崩溃数据（需要重启）";
+
+"xX6-GD-rGt.title" = "辅助功能：";
+"PqP-7R-CO6.title" = "辅助功能已启用，一切就绪！";
+"cuD-Tg-hc1.title" = "启用辅助功能";
+"hjR-yP-MS1.title" = "崩溃数据隐私政策";
+
+/* 语言切换 */
+"Lng-Lc-001.title" = "语言：";
+"Lng-It-001.title" = "跟随系统";
+"Lng-It-002.title" = "English";
+"Lng-It-003.title" = "简体中文";

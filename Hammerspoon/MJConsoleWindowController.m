@@ -139,9 +139,7 @@ typedef NS_ENUM(NSUInteger, MJReplLineType) {
     [self.outputView setEditable:NO];
     [self.outputView setSelectable:YES];
 
-    [self appendString:@""
-     "Welcome to the Hammerspoon Console!\n"
-     "You can run any Lua code in here.\n\n"
+    [self appendString:NSLocalizedString(@"Welcome to the Hammerspoon Console!\nYou can run any Lua code in here.\n\n", @"Console welcome message")
                   type:MJReplLineTypeStdout];
 
     for (NSString* str in self.preshownStdouts)

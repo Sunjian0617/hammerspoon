@@ -1,0 +1,45 @@
+/* Hammerspoon 应用内代码字符串 · 简体中文本地化 */
+
+/* 通用按钮 */
+"OK" = "好";
+"Cancel" = "取消";
+
+/* Spoon 安装/升级（MJAppDelegate.m） */
+"Error upgrading Spoon" = "升级 Spoon 出错";
+"Error installing Spoon" = "安装 Spoon 出错";
+"%@\n\nSource: %@\nDest: %@" = "%@\n\n来源：%@\n目标：%@";
+"Spoon upgraded" = "Spoon 已升级";
+"Spoon installed" = "Spoon 已安装";
+"%@ is now available%@" = "%@ 现已可用%@";
+", reload your config" = "，请重新加载配置";
+
+/* 删除偏好设置（启动时按住 Command+Option，MJAppDelegate.m） */
+"Delete Preferences" = "删除偏好设置";
+"Do you want to delete the preferences?" = "确定要删除偏好设置吗？";
+"Deleting the preferences will reset all Hammerspoon settings (including everything that uses hs.settings) to their defaults. This does not remove anything in ~/.hammerspoon/" = "删除偏好设置会将所有 Hammerspoon 设置（包括所有使用 hs.settings 的内容）重置为默认值。这不会删除 ~/.hammerspoon/ 中的任何内容。";
+
+/* Mjolnir 迁移提示（MJAppDelegate.m） */
+"Hammerspoon crash detected" = "检测到 Hammerspoon 崩溃";
+"Your init.lua is loading Mjolnir modules and a previous launch crashed.\n\nHammerspoon ships with updated versions of many of the Mjolnir modules, with both new features and many bug fixes.\n\nPlease consult our API documentation and migrate your config." = "你的 init.lua 正在加载 Mjolnir 模块，且上一次启动发生了崩溃。\n\nHammerspoon 自带了许多 Mjolnir 模块的更新版本，包含新功能和大量问题修复。\n\n请查阅我们的 API 文档并迁移你的配置。";
+
+/* 致命错误（MJLua.m） */
+"Hammerspoon installation is corrupted" = "Hammerspoon 安装已损坏";
+"Please re-install Hammerspoon" = "请重新安装 Hammerspoon";
+"Hammerspoon initialization failed" = "Hammerspoon 初始化失败";
+"Critical startup failure bug" = "严重的启动故障";
+"setup.lua failed to return the two items it is supposed to.\nThis is a severe bug. We would really appreciate your help in getting this fixed - please relaunch Hammerspoon so a crash report can be uploaded, then contact the Hammerspoon developers via GitHub." = "setup.lua 未能返回它应该返回的两项内容。\n这是一个严重的缺陷。恳请你协助我们修复——请重新启动 Hammerspoon 以便上传崩溃报告，然后通过 GitHub 联系 Hammerspoon 开发者。";
+
+/* 控制台欢迎语（MJConsoleWindowController.m） */
+"Welcome to the Hammerspoon Console!\nYou can run any Lua code in here.\n\n" = "欢迎使用 Hammerspoon 控制台！\n你可以在这里运行任意 Lua 代码。\n\n";
+
+/* 偏好设置（MJPreferencesWindowController.m） */
+"Accessibility is enabled. You're all set!" = "辅助功能已启用，一切就绪！";
+"WARNING! Accessibility is not enabled!" = "警告！辅助功能尚未启用！";
+"How to get back to this window" = "如何重新打开此窗口";
+"When both the dock icon and menu icon are disabled, you can get back to this Preferences window by activating Hammerspoon from Spotlight or by running `open -a Hammerspoon` from Terminal, and then pressing Command + Comma." = "当 Dock 图标和菜单栏图标都被关闭时，你可以通过 Spotlight 激活 Hammerspoon，或在“终端”中运行 `open -a Hammerspoon`，然后按下 Command + 逗号，即可重新打开此偏好设置窗口。";
+
+/* 语言切换（MJPreferencesWindowController.m） */
+"Restart Required" = "需要重启";
+"The new language will take effect after Hammerspoon restarts." = "新的语言将在 Hammerspoon 重启后生效。";
+"Restart Now" = "立即重启";
+"Later" = "稍后";
