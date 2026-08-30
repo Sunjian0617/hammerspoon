@@ -1,0 +1,83 @@
+name: 中文版 DMG 打包
+
+on:
+  push:
+    branches:
+      - chinese-localization
+  workflow_dispatch:
+
+jobs:
+  build-dmg:
+    name: 编译并打包中文版 DMG
+    runs-on: macos-15
+    env:
+      IS_CI: 1
+
+    steps:
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: 16.1.0
+
+      - name: Checkout（含完整 git 历史用于版本号）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装文档生成所需的 python 依赖
+        run: |
+          python3 -m pip install --break-system-packages jinja2 mistune pygments 2>/dev/null \
+            || python3 -m pip install jinja2 mistune pygments
+
+      - name: 编译 Hammerspoon.app（Release，免签名）
+        run: |
+          set -o pipefail
+          xcodebuild -workspace Hammerspoon.xcworkspace \
+            -scheme Hammerspoon \
+            -configuration Release \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee build.log | tail -5
+
+      - name: 校验中文语言包并 ad-hoc 签名
+        run: |
+          PRODUCTS_DIR=$(xcodebuild -workspace Hammerspoon.xcworkspace -scheme Hammerspoon -configuration Release -showBuildSettings | awk '/ BUILT_PRODUCTS_DIR =/{print $3; exit}')
+          APP="$PRODUCTS_DIR/Hammerspoon.app"
+          echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+          test -d "$APP"
+          echo "==> 检查中文语言包"
+          ls "$APP/Contents/Resources/zh-Hans.lproj/"
+          codesign --force --deep --sign - "$APP"
+          echo "==> ad-hoc 签名完成"
+
+      - name: 打包 DMG
+        run: |
+          mkdir -p dmg-staging
+          cp -R "$APP_PATH" dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+          cat > dmg-staging/安装说明.txt <<'EOF'
+          Hammerspoon 中文版 · 安装说明
+
+          1. 把 Hammerspoon.app 拖到右边的 Applications 文件夹。
+          2. 首次打开如提示“无法验证开发者”，在“系统设置 → 隐私与安全性”
+             中点“仍要打开”（本地编译的应用没有付费开发者签名，属正常现象）。
+          3. 打开 Hammerspoon 后，菜单栏图标 → 偏好设置 → 底部“语言”
+             可在 跟随系统 / English / 简体中文 之间切换（重启后生效）。
+          EOF
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP_PATH/Contents/Info.plist" || echo dev)
+          echo "DMG_NAME=Hammerspoon-${VERSION}-中文版.dmg" >> "$GITHUB_ENV"
+          hdiutil create -volname "Hammerspoon 中文版" -srcfolder dmg-staging -ov -format UDZO "Hammerspoon-${VERSION}-中文版.dmg"
+          ls -lh "Hammerspoon-${VERSION}-中文版.dmg"
+
+      - name: 上传 DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hammerspoon-中文版-DMG
+          path: Hammerspoon-*-中文版.dmg
+
+      - name: 上传编译日志（失败时）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log

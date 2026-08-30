@@ -31,10 +31,20 @@ void PreferencesDarkModeSetEnabled(BOOL enabled) {
 @property (weak) IBOutlet NSButton* keepConsoleOnTopCheckbox;
 @property (weak) IBOutlet NSButton* uploadCrashDataCheckbox;
 @property (weak) IBOutlet NSButton* updatesCheckbox;
+@property (weak) IBOutlet NSPopUpButton* languagePopup;
 
 @property BOOL isAccessibilityEnabled;
 
 @end
+
+#pragma mark - Language switching
+
+// Values stored in HSUserLanguageKey: nil (follow system), @"en", @"zh-Hans"
+#define HSUserLanguageKey @"HSUserLanguageOverride"
+
+static NSString* HSUserLanguageOverride(void) {
+    return [[NSUserDefaults standardUserDefaults] stringForKey:HSUserLanguageKey];
+}
 
 @implementation MJPreferencesWindowController
 
@@ -132,6 +142,64 @@ void PreferencesDarkModeSetEnabled(BOOL enabled) {
                           name:NSUserDefaultsDidChangeNotification
                         object:nil];
 
+    [self updateLanguagePopupSelection];
+
+}
+
+- (void) updateLanguagePopupSelection {
+    NSString *override = HSUserLanguageOverride();
+    NSInteger index = 0; // 跟随系统 / Follow System
+    if ([override isEqualToString:@"en"]) index = 1;
+    else if ([override hasPrefix:@"zh"]) index = 2;
+    [self.languagePopup selectItemAtIndex:index];
+}
+
+- (IBAction) languageChanged:(NSPopUpButton*)sender {
+    NSString *oldOverride = HSUserLanguageOverride();
+    NSString *newOverride = nil;
+    switch ([sender indexOfSelectedItem]) {
+        case 1: newOverride = @"en"; break;
+        case 2: newOverride = @"zh-Hans"; break;
+        default: newOverride = nil; break;
+    }
+
+    if (oldOverride == newOverride || [oldOverride isEqualToString:newOverride])
+        return;
+
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    if (newOverride)
+        [defaults setObject:@[newOverride] forKey:@"AppleLanguages"];
+    else
+        [defaults removeObjectForKey:@"AppleLanguages"];
+    [defaults synchronize];
+
+    NSAlert *alert = [[NSAlert alloc] init];
+    [alert setAlertStyle:NSAlertStyleInformational];
+    [alert setMessageText:NSLocalizedString(@"Restart Required", @"Language change alert title")];
+    [alert setInformativeText:NSLocalizedString(@"The new language will take effect after Hammerspoon restarts.", @"Language change alert explanation")];
+    [alert addButtonWithTitle:NSLocalizedString(@"Restart Now", @"Language change alert restart button")];
+    [alert addButtonWithTitle:NSLocalizedString(@"Later", @"Language change alert dismiss button")];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    [alert beginSheetModalForWindow:[self window]
+                      modalDelegate:self
+                     didEndSelector:@selector(languageAlertDidEnd:returnCode:contextInfo:)
+                        contextInfo:NULL];
+#pragma clang diagnostic pop
+}
+
+- (void) languageAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo {
+    if (returnCode == NSAlertFirstButtonReturn)
+        [self relaunchApplication];
+}
+
+- (void) relaunchApplication {
+    NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
+    NSTask *task = [[NSTask alloc] init];
+    [task setLaunchPath:@"/bin/sh"];
+    [task setArguments:@[@"-c", [NSString stringWithFormat:@"sleep 1; /usr/bin/open -n '%@'", [bundlePath stringByReplacingOccurrencesOfString:@"'" withString:@"'\\''"]]]];
+    [task launch];
+    [[NSApplication sharedApplication] terminate:nil];
 }
 
 - (void) accessibilityChanged:(NSNotification*)note {
@@ -146,9 +214,9 @@ void PreferencesDarkModeSetEnabled(BOOL enabled) {
 
 - (NSString*) maybeEnableAccessibilityString {
     if (self.isAccessibilityEnabled)
-        return @"Accessibility is enabled. You're all set!";
+        return NSLocalizedString(@"Accessibility is enabled. You're all set!", @"Accessibility status when enabled");
     else
-        return @"WARNING! Accessibility is not enabled!";
+        return NSLocalizedString(@"WARNING! Accessibility is not enabled!", @"Accessibility status when disabled");
 }
 
 - (NSImage*) isAccessibilityEnabledImage {
@@ -218,8 +286,8 @@ void PreferencesDarkModeSetEnabled(BOOL enabled) {
 
     NSAlert* alert = [[NSAlert alloc] init];
     [alert setAlertStyle:NSAlertStyleWarning];
-    [alert setMessageText:@"How to get back to this window"];
-    [alert setInformativeText:@"When both the dock icon and menu icon are disabled, you can get back to this Preferences window by activating Hammerspoon from Spotlight or by running `open -a Hammerspoon` from Terminal, and then pressing Command + Comma."];
+    [alert setMessageText:NSLocalizedString(@"How to get back to this window", @"Dock/menu icon warning alert title")];
+    [alert setInformativeText:NSLocalizedString(@"When both the dock icon and menu icon are disabled, you can get back to this Preferences window by activating Hammerspoon from Spotlight or by running `open -a Hammerspoon` from Terminal, and then pressing Command + Comma.", @"Dock/menu icon warning alert explanation")];
     [alert setShowsSuppressionButton:YES];
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"

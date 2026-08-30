@@ -1,0 +1,7 @@
+/* Info.plist 简体中文本地化 */
+
+"NSAppleEventsUsageDescription" = "Hammerspoon 需要发送事件，以便自动化控制其他应用程序。";
+"NSCameraUsageDescription" = "部分 Hammerspoon 扩展需要访问摄像头。";
+"NSLocationAlwaysUsageDescription" = "部分 Hammerspoon 扩展（如 hs.location）需要访问你的位置。";
+"NSMicrophoneUsageDescription" = "部分 Hammerspoon 扩展（如 hs.noises）需要访问麦克风。";
+"NSHumanReadableCopyright" = "基于 MIT 许可证发布。";

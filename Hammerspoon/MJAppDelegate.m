@@ -83,9 +83,9 @@
             if (!success) {
                 NSLog(@"Unable to remove existing Spoon (%@):%@", dstSpoonFullPath, fileError);
                 NSAlert *alert = [[NSAlert alloc] init];
-                [alert addButtonWithTitle:@"OK"];
-                [alert setMessageText:@"Error upgrading Spoon"];
-                [alert setInformativeText:[NSString stringWithFormat:@"%@\n\nSource: %@\nDest: %@", fileError.localizedDescription, fileAndPath, spoonPath]];
+                [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+                [alert setMessageText:NSLocalizedString(@"Error upgrading Spoon", @"Spoon upgrade error alert title")];
+                [alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"%@\n\nSource: %@\nDest: %@", @"Spoon install/upgrade error details"), fileError.localizedDescription, fileAndPath, spoonPath]];
                 [alert setAlertStyle:NSAlertStyleCritical];
                 [alert runModal];
                 return YES;
@@ -97,15 +97,15 @@
         if (!success) {
             NSLog(@"Unable to move %@ to %@: %@", fileAndPath, spoonPath, fileError);
             NSAlert *alert = [[NSAlert alloc] init];
-            [alert addButtonWithTitle:@"OK"];
-            [alert setMessageText:@"Error installing Spoon"];
-            [alert setInformativeText:[NSString stringWithFormat:@"%@\n\nSource: %@\nDest: %@", fileError.localizedDescription, fileAndPath, spoonPath]];
+            [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+            [alert setMessageText:NSLocalizedString(@"Error installing Spoon", @"Spoon install error alert title")];
+            [alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"%@\n\nSource: %@\nDest: %@", @"Spoon install/upgrade error details"), fileError.localizedDescription, fileAndPath, spoonPath]];
             [alert setAlertStyle:NSAlertStyleCritical];
             [alert runModal];
         } else {
             NSUserNotification *notification = [[NSUserNotification alloc] init];
-            notification.title = [NSString stringWithFormat:@"Spoon %@", upgrade ? @"upgraded" : @"installed"];
-            notification.informativeText = [NSString stringWithFormat:@"%@ is now available%@", spoonName, upgrade ? @", reload your config" : @""];
+            notification.title = upgrade ? NSLocalizedString(@"Spoon upgraded", @"Spoon upgrade notification title") : NSLocalizedString(@"Spoon installed", @"Spoon install notification title");
+            notification.informativeText = [NSString stringWithFormat:NSLocalizedString(@"%@ is now available%@", @"Spoon installed/upgraded notification body"), spoonName, upgrade ? NSLocalizedString(@", reload your config", @"Spoon upgrade notification hint to reload config") : @""];
             notification.soundName = NSUserNotificationDefaultSoundName;
             [[NSUserNotificationCenter defaultUserNotificationCenter] deliverNotification:notification];
         }
@@ -154,12 +154,12 @@
     if (CGEventSourceKeyState(kCGEventSourceStateCombinedSessionState,0x3A) && CGEventSourceKeyState(kCGEventSourceStateCombinedSessionState,0x37)) {
 
         NSAlert *alert = [[NSAlert alloc] init];
-        NSButton *deleteButton = [alert addButtonWithTitle:@"Delete Preferences"];
+        NSButton *deleteButton = [alert addButtonWithTitle:NSLocalizedString(@"Delete Preferences", @"Delete preferences alert button")];
         deleteButton.hasDestructiveAction = YES;
 
-        [alert addButtonWithTitle:@"Cancel"];
-        [alert setMessageText:@"Do you want to delete the preferences?"];
-        [alert setInformativeText:@"Deleting the preferences will reset all Hammerspoon settings (including everything that uses hs.settings) to their defaults. This does not remove anything in ~/.hammerspoon/"];
+        [alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Generic Cancel button")];
+        [alert setMessageText:NSLocalizedString(@"Do you want to delete the preferences?", @"Delete preferences alert title")];
+        [alert setInformativeText:NSLocalizedString(@"Deleting the preferences will reset all Hammerspoon settings (including everything that uses hs.settings) to their defaults. This does not remove anything in ~/.hammerspoon/", @"Delete preferences alert explanation")];
         [alert setAlertStyle:NSAlertStyleWarning];
 
         if ([alert runModal] == NSAlertFirstButtonReturn) {
@@ -379,9 +379,9 @@
 
 - (void)showMjolnirMigrationNotification {
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert addButtonWithTitle:@"OK"];
-    [alert setMessageText:@"Hammerspoon crash detected"];
-    [alert setInformativeText:@"Your init.lua is loading Mjolnir modules and a previous launch crashed.\n\nHammerspoon ships with updated versions of many of the Mjolnir modules, with both new features and many bug fixes.\n\nPlease consult our API documentation and migrate your config."];
+    [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+    [alert setMessageText:NSLocalizedString(@"Hammerspoon crash detected", @"Mjolnir migration alert title")];
+    [alert setInformativeText:NSLocalizedString(@"Your init.lua is loading Mjolnir modules and a previous launch crashed.\n\nHammerspoon ships with updated versions of many of the Mjolnir modules, with both new features and many bug fixes.\n\nPlease consult our API documentation and migrate your config.", @"Mjolnir migration alert explanation")];
     [alert setAlertStyle:NSAlertStyleCritical];
     [alert runModal];
 }

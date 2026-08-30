@@ -521,7 +521,7 @@
 		4FF73A1C273539EE0007074E /* cgilua_compatibility_functions.lua in Copy Extension Lua files */ = {isa = PBXBuildFile; fileRef = D6B772981CCB544B00908A59 /* cgilua_compatibility_functions.lua */; };
 		4FF73A1D2735439B0007074E /* hs in Copy Extension Dylibs */ = {isa = PBXBuildFile; fileRef = 4FD0AC091B74BACD00A82496 /* hs */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		4FF73A1F273544AD0007074E /* hs.man in Copy hs manpage */ = {isa = PBXBuildFile; fileRef = 4FD0AC121B74BB2300A82496 /* hs.man */; };
-		4FF73A2027358DDA0007074E /* HSChooserWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4F0676041C32AED90088C57C /* HSChooserWindow.xib */; };
+		4FF73A2027358DDA0007074E /* HSChooserWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000008 /* HSChooserWindow.xib */; };
 		4FF73A23273594730007074E /* lua.json in Resources */ = {isa = PBXBuildFile; fileRef = 4FF73A212735944D0007074E /* lua.json */; };
 		4FF73A252735954D0007074E /* timeout3 in Resources */ = {isa = PBXBuildFile; fileRef = 4FF73A24273595340007074E /* timeout3 */; };
 		4FF73A2B27359C2C0007074E /* window_highlight.lua in Copy Extension Lua files */ = {isa = PBXBuildFile; fileRef = 4FF73A2A27359C0E0007074E /* window_highlight.lua */; };
@@ -545,16 +545,18 @@
 		942E71AA19B11176001BA156 /* MJAccessibilityUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 942E71A919B11176001BA156 /* MJAccessibilityUtils.m */; };
 		943BF0F219A4B43E0017F79D /* MJUserNotificationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 943BF0F119A4B43E0017F79D /* MJUserNotificationManager.m */; };
 		944A2D391989735300D8DC90 /* MJAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 944A2D341989735300D8DC90 /* MJAppDelegate.m */; };
-		944A2D3A1989735300D8DC90 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 944A2D351989735300D8DC90 /* MainMenu.xib */; };
-		944A2D431989737E00D8DC90 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 944A2D3D1989737E00D8DC90 /* Credits.rtf */; };
+		944A2D3A1989735300D8DC90 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000002 /* MainMenu.xib */; };
+		944A2D431989737E00D8DC90 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000010 /* Credits.rtf */; };
+		E1110000000000000000000B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = E1110000000000000000000A /* Localizable.strings */; };
+		E1110000000000000000000E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E1110000000000000000000D /* InfoPlist.strings */; };
 		944A2D451989737E00D8DC90 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 944A2D3F1989737E00D8DC90 /* Images.xcassets */; };
 		944A2DA91989760400D8DC90 /* MJConsoleWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 944A2DA81989760400D8DC90 /* MJConsoleWindowController.m */; };
 		945B65AC198D2DDB002D2E30 /* MJLua.m in Sources */ = {isa = PBXBuildFile; fileRef = 945B65AB198D2DDB002D2E30 /* MJLua.m */; };
 		945B65B2198D31FC002D2E30 /* setup.lua in Resources */ = {isa = PBXBuildFile; fileRef = 945B65B1198D31FC002D2E30 /* setup.lua */; };
 		949B520319A5576E00ED4F02 /* MJDockIcon.m in Sources */ = {isa = PBXBuildFile; fileRef = 949B520219A5576E00ED4F02 /* MJDockIcon.m */; };
 		949B520619A55BF400ED4F02 /* MJMenuIcon.m in Sources */ = {isa = PBXBuildFile; fileRef = 949B520519A55BF400ED4F02 /* MJMenuIcon.m */; };
-		949CDBFE1990747B00906CCE /* PreferencesWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 949CDBFD1990747B00906CCE /* PreferencesWindow.xib */; };
-		949CDC001990759B00906CCE /* ConsoleWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 949CDBFF1990759B00906CCE /* ConsoleWindow.xib */; };
+		949CDBFE1990747B00906CCE /* PreferencesWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000004 /* PreferencesWindow.xib */; };
+		949CDC001990759B00906CCE /* ConsoleWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000006 /* ConsoleWindow.xib */; };
 		94A1E5481993AC5C003AEB26 /* MJFileUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 94A1E5471993AC5C003AEB26 /* MJFileUtils.m */; };
 		B8524F32201A896000844F3D /* libhid.m in Sources */ = {isa = PBXBuildFile; fileRef = B8524F25201A875600844F3D /* libhid.m */; };
 		CE139CB028B24B6500743C90 /* HShttp.m in Sources */ = {isa = PBXBuildFile; fileRef = CE139CAF28B24B6500743C90 /* HShttp.m */; };
@@ -1645,6 +1647,11 @@
 		4CE639131C772DC700BB7CD2 /* test_udpsocket.lua */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = test_udpsocket.lua; sourceTree = "<group>"; };
 		4CEDEE1B1C640D11005CBF97 /* HSosascript.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HSosascript.m; sourceTree = "<group>"; };
 		4F0676041C32AED90088C57C /* HSChooserWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = HSChooserWindow.xib; path = extensions/chooser/HSChooserWindow.xib; sourceTree = "<group>"; };
+		E11100000000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "extensions/chooser/zh-Hans.lproj/HSChooserWindow.strings"; sourceTree = "<group>"; };
+		E11100000000000000000008 /* HSChooserWindow.xib */ = {isa = PBXVariantGroup; children = (
+			4F0676041C32AED90088C57C /* HSChooserWindow.xib */,
+			E11100000000000000000007 /* zh-Hans */,
+		); name = HSChooserWindow.xib; sourceTree = "<group>"; };
 		4F0676051C32C0B30088C57C /* HSChooserCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HSChooserCell.h; path = extensions/chooser/HSChooserCell.h; sourceTree = "<group>"; };
 		4F0676061C32C0B30088C57C /* HSChooserCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HSChooserCell.m; path = extensions/chooser/HSChooserCell.m; sourceTree = "<group>"; };
 		4F081E7922D69D5600AB87C1 /* Hammerspoon.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Hammerspoon.entitlements; sourceTree = "<group>"; };
@@ -2002,7 +2009,25 @@
 		9445CA0B19083251002568BB /* Hammerspoon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hammerspoon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		944A2D341989735300D8DC90 /* MJAppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MJAppDelegate.m; sourceTree = "<group>"; };
 		944A2D351989735300D8DC90 /* MainMenu.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
+		E11100000000000000000001 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/MainMenu.strings"; sourceTree = "<group>"; };
+		E11100000000000000000002 /* MainMenu.xib */ = {isa = PBXVariantGroup; children = (
+			944A2D351989735300D8DC90 /* MainMenu.xib */,
+			E11100000000000000000001 /* zh-Hans */,
+		); name = MainMenu.xib; sourceTree = "<group>"; };
+		E11100000000000000000009 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		E1110000000000000000000A /* Localizable.strings */ = {isa = PBXVariantGroup; children = (
+			E11100000000000000000009 /* zh-Hans */,
+		); name = Localizable.strings; sourceTree = "<group>"; };
+		E1110000000000000000000C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		E1110000000000000000000D /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (
+			E1110000000000000000000C /* zh-Hans */,
+		); name = InfoPlist.strings; sourceTree = "<group>"; };
 		944A2D3D1989737E00D8DC90 /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
+		E1110000000000000000000F /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = "zh-Hans"; path = "zh-Hans.lproj/Credits.rtf"; sourceTree = "<group>"; };
+		E11100000000000000000010 /* Credits.rtf */ = {isa = PBXVariantGroup; children = (
+			944A2D3D1989737E00D8DC90 /* Credits.rtf */,
+			E1110000000000000000000F /* zh-Hans */,
+		); name = Credits.rtf; sourceTree = "<group>"; };
 		944A2D3F1989737E00D8DC90 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		944A2D401989737E00D8DC90 /* Hammerspoon-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Hammerspoon-Info.plist"; sourceTree = "<group>"; };
 		944A2D411989737E00D8DC90 /* Hammerspoon-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "Hammerspoon-Prefix.pch"; sourceTree = "<group>"; };
@@ -2016,7 +2041,17 @@
 		949B520519A55BF400ED4F02 /* MJMenuIcon.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MJMenuIcon.m; sourceTree = "<group>"; };
 		949CDBFB1990739800906CCE /* MJConsoleWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MJConsoleWindowController.h; sourceTree = "<group>"; };
 		949CDBFD1990747B00906CCE /* PreferencesWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PreferencesWindow.xib; sourceTree = "<group>"; };
+		E11100000000000000000003 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/PreferencesWindow.strings"; sourceTree = "<group>"; };
+		E11100000000000000000004 /* PreferencesWindow.xib */ = {isa = PBXVariantGroup; children = (
+			949CDBFD1990747B00906CCE /* PreferencesWindow.xib */,
+			E11100000000000000000003 /* zh-Hans */,
+		); name = PreferencesWindow.xib; sourceTree = "<group>"; };
 		949CDBFF1990759B00906CCE /* ConsoleWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ConsoleWindow.xib; sourceTree = "<group>"; };
+		E11100000000000000000005 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/ConsoleWindow.strings"; sourceTree = "<group>"; };
+		E11100000000000000000006 /* ConsoleWindow.xib */ = {isa = PBXVariantGroup; children = (
+			949CDBFF1990759B00906CCE /* ConsoleWindow.xib */,
+			E11100000000000000000005 /* zh-Hans */,
+		); name = ConsoleWindow.xib; sourceTree = "<group>"; };
 		94A1E5461993AC5C003AEB26 /* MJFileUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MJFileUtils.h; sourceTree = "<group>"; };
 		94A1E5471993AC5C003AEB26 /* MJFileUtils.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MJFileUtils.m; sourceTree = "<group>"; };
 		B8524F24201A875600844F3D /* hid.lua */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = hid.lua; path = extensions/hid/hid.lua; sourceTree = "<group>"; };
@@ -3207,7 +3242,7 @@
 				4F5134501C2EE08F00EFD6D4 /* chooser.lua */,
 				4F5134511C2EE08F00EFD6D4 /* libchooser.m */,
 				4F5134631C30819000EFD6D4 /* chooser.h */,
-				4F0676041C32AED90088C57C /* HSChooserWindow.xib */,
+				E11100000000000000000008 /* HSChooserWindow.xib */,
 				4F0676051C32C0B30088C57C /* HSChooserCell.h */,
 				4F0676061C32C0B30088C57C /* HSChooserCell.m */,
 				4F3D9D011C3302CB0082E864 /* HSChooser.h */,
@@ -3960,7 +3995,7 @@
 		942050C219907AF700FC4839 /* Console Window */ = {
 			isa = PBXGroup;
 			children = (
-				949CDBFF1990759B00906CCE /* ConsoleWindow.xib */,
+				E11100000000000000000006 /* ConsoleWindow.xib */,
 				949CDBFB1990739800906CCE /* MJConsoleWindowController.h */,
 				944A2DA81989760400D8DC90 /* MJConsoleWindowController.m */,
 				4FEF59411B29A352002344A7 /* HSGrowingTextField.h */,
@@ -3972,7 +4007,7 @@
 		942E71AB19B11288001BA156 /* Preferences Window */ = {
 			isa = PBXGroup;
 			children = (
-				949CDBFD1990747B00906CCE /* PreferencesWindow.xib */,
+				E11100000000000000000004 /* PreferencesWindow.xib */,
 				942E71A319B1112F001BA156 /* MJPreferencesWindowController.h */,
 				942E71A419B1112F001BA156 /* MJPreferencesWindowController.m */,
 			);
@@ -4131,7 +4166,7 @@
 			children = (
 				4F3978831E89AE7200F30F05 /* Spoon.icns */,
 				4F8E84301B90EDBF00C25955 /* statusicon.pdf */,
-				944A2D3D1989737E00D8DC90 /* Credits.rtf */,
+				E11100000000000000000010 /* Credits.rtf */,
 				944A2D3F1989737E00D8DC90 /* Images.xcassets */,
 				944A2D401989737E00D8DC90 /* Hammerspoon-Info.plist */,
 				944A2D411989737E00D8DC90 /* Hammerspoon-Prefix.pch */,
@@ -4146,7 +4181,9 @@
 			children = (
 				94787D1419A38A8B00540401 /* variables.h */,
 				D077B5BE1A001B5300369B30 /* variables.m */,
-				944A2D351989735300D8DC90 /* MainMenu.xib */,
+				E11100000000000000000002 /* MainMenu.xib */,
+				E1110000000000000000000A /* Localizable.strings */,
+				E1110000000000000000000D /* InfoPlist.strings */,
 				944A2D341989735300D8DC90 /* MJAppDelegate.m */,
 				4F5050311B97A7B9009E2B14 /* MJAppDelegate.h */,
 				942050C41990940000FC4839 /* MJLua.h */,
@@ -6879,6 +6916,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = 9445CA0219083251002568BB;
 			productRefGroup = 9445CA0C19083251002568BB /* Products */;
@@ -7007,6 +7045,8 @@
 				944A2D451989737E00D8DC90 /* Images.xcassets in Resources */,
 				944A2D431989737E00D8DC90 /* Credits.rtf in Resources */,
 				944A2D3A1989735300D8DC90 /* MainMenu.xib in Resources */,
+				E1110000000000000000000B /* Localizable.strings in Resources */,
+				E1110000000000000000000E /* InfoPlist.strings in Resources */,
 				949CDC001990759B00906CCE /* ConsoleWindow.xib in Resources */,
 				949CDBFE1990747B00906CCE /* PreferencesWindow.xib in Resources */,
 				945B65B2198D31FC002D2E30 /* setup.lua in Resources */,

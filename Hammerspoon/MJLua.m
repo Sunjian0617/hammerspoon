@@ -911,9 +911,9 @@ void MJLuaInit(void) {
     if (loadresult != 0) {
         HSNSLOG(@"Unable to load setup.lua from bundle. Terminating");
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert addButtonWithTitle:@"OK"];
-        [alert setMessageText:@"Hammerspoon installation is corrupted"];
-        [alert setInformativeText:@"Please re-install Hammerspoon"];
+        [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+        [alert setMessageText:NSLocalizedString(@"Hammerspoon installation is corrupted", @"Corrupt installation alert title")];
+        [alert setInformativeText:NSLocalizedString(@"Please re-install Hammerspoon", @"Corrupt installation alert advice")];
         [alert setAlertStyle:NSAlertStyleCritical];
         [alert runModal];
         [[NSApplication sharedApplication] terminate: nil];
@@ -933,8 +933,8 @@ void MJLuaInit(void) {
         lua_pop(L, 1); // Pop the error message off the stack
         HSNSLOG(@"Error running setup.lua:%@", errorMessage);
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert addButtonWithTitle:@"OK"];
-        [alert setMessageText:@"Hammerspoon initialization failed"];
+        [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+        [alert setMessageText:NSLocalizedString(@"Hammerspoon initialization failed", @"Init failure alert title")];
         [alert setInformativeText:errorMessage];
         [alert setAlertStyle:NSAlertStyleCritical];
         [alert runModal];
@@ -942,10 +942,10 @@ void MJLuaInit(void) {
         if (lua_gettop(L) != 2 || lua_type(L, -1) != LUA_TFUNCTION || lua_type(L, -2) != LUA_TFUNCTION) {
             NSString *debugPart = [NSString stringWithFormat:@"setup.lua returned this: %d:%d:%d", lua_gettop(L), (lua_gettop(L) >= 1) ? lua_type(L, -1) : -10, (lua_gettop(L) >= 2) ? lua_type(L, -2) : -10];
 
-            NSString *errorMessage = [NSString stringWithFormat:@"setup.lua failed to return the two items it is supposed to.\nThis is a severe bug. We would really appreciate your help in getting this fixed - please relaunch Hammerspoon so a crash report can be uploaded, then contact the Hammerspoon developers via GitHub."];
+            NSString *errorMessage = NSLocalizedString(@"setup.lua failed to return the two items it is supposed to.\nThis is a severe bug. We would really appreciate your help in getting this fixed - please relaunch Hammerspoon so a crash report can be uploaded, then contact the Hammerspoon developers via GitHub.", @"setup.lua contract failure alert explanation");
             NSAlert *alert = [[NSAlert alloc] init];
-            [alert addButtonWithTitle:@"OK"];
-            [alert setMessageText:@"Critical startup failure bug"];
+            [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Generic OK button")];
+            [alert setMessageText:NSLocalizedString(@"Critical startup failure bug", @"setup.lua contract failure alert title")];
             [alert setInformativeText:errorMessage];
             [alert setAlertStyle:NSAlertStyleCritical];
             [alert runModal];
